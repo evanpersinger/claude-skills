@@ -12,6 +12,5 @@ Each skill here is generalized before being added: no hardcoded paths, company-s
 - **malware-scan**: scan skills, files, and text for injected instructions, malware indicators, and hardcoded secrets
 - **skill-audit**: survey Claude Code skills across config, disk, and actual usage, and clean up the dead ones
 - **tokensave-cleanup**: survey and clean up stale [tokensave](https://github.com/aovestdipaperino/tokensave) code-graph indexes
-- **update-tools**: check for and apply updates to machine-wide dev tools
 
 
