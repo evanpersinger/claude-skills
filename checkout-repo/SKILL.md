@@ -1,6 +1,6 @@
 ---
 name: checkout-repo
-description: Build background on a whole repo/project before starting work. Broader than checkout-branch (which only reviews git state), this reads the docs, tech stack, structure, and how to run/test the project, then summarizes. All read-only.
+description: Build background on a whole repo/project before starting work. Broader than checkout-branch (which only reviews git state), this reads the docs, tech stack, structure, and how to run/test the project for Claude's own context, and doesn't report it back. All read-only.
 ---
 
 ## When to Use
@@ -20,7 +20,7 @@ All steps run in the current working directory.
 
 ## Fast path: repo.md
 
-Check for `repo.md` at the repo root first (it's gitignored globally, so its absence is normal for a repo you haven't checked out before). If it exists, read it, that covers "What is this project?", "Tech stack and how it's run", and "Structure" below in one read. Skip straight to the **Git state** step, then summarize.
+Check for `repo.md` at the repo root first (it's gitignored globally, so its absence is normal for a repo you haven't checked out before). If it exists, read it, that covers "What is this project?" and "Tech stack and how it's run" below in one read. Still run the **Structure** step and compare it to `repo.md`: if the dirs or commands it lists no longer match, flag it as stale in the reply. Then do the **Git state** step.
 
 If `repo.md` doesn't exist, fall back to normal behavior: read through the repo yourself (README, manifest, structure, below) to get a sense of what kind of repo this is, same as you would with no skill at all. Then write `repo.md` (see **Writing repo.md** at the end) so the next checkout is instant.
 
@@ -49,20 +49,18 @@ Check `ls -d .git` first. If it succeeds: `git ls-files | head -100`. If it fail
 
 Only when git is initialized, check with `ls -d .git` first. If that fails, skip this whole step silently, say nothing about git in the summary.
 
-`git branch --show-current`, `git log --oneline -10`, `git status -sb`. Note the current branch, recent work, uncommitted changes.
+`git branch --show-current`, `git log --oneline -10`, `git status -sb`. Note the current branch, recent work, uncommitted changes, for your own context only. Don't report them back.
 
-## Summarize back
+## Reply
 
-Concise:
-- What the project is / does (one or two sentences)
-- Language, framework, package manager
-- How it's structured (the dirs that matter)
-- How to run it and how to test it
-- Current git state (branch, uncommitted changes)
-- Anything unusual or worth flagging
-- Any missing standard files, one line, no checklist. Note the gap so a separate skill can fix it, don't fix it here.
+The reading is for you, not the user. Don't tell them what the project is, its stack, its structure, how to run it, or its git state.
 
-Then ask what we're working on.
+Reply with only the flags that apply, one line each:
+- `repo.md` looks stale
+- Missing standard files. Note the gap so a separate skill can fix it, don't fix it here.
+- Anything else that needs their attention before work starts
+
+Then ask what we're working on. If nothing needs flagging, the whole reply is that question.
 
 ## Writing repo.md
 
@@ -76,10 +74,10 @@ Only when `repo.md` didn't already exist and you did the full exploration. Write
 
 Keep it short and scannable. It gets read at the start of every checkout, so it should take seconds to read: roughly 30 to 40 lines, one line per directory or command, no prose paragraphs, no file listings. If it's easy to find in the README or code, leave it out.
 
-Leave out git state (branch, commits, uncommitted changes), that's always live and would go stale. No dates or timestamps anywhere in the file (no "last updated"), nothing refreshes them. Leave out personal/freeform content from `things_to_know.md`, `repo.md` is structural orientation for Claude, not the user's notes. When summarizing back to the user (not in the file itself), mention that `repo.md` was created so they know it exists and is gitignored globally.
+Leave out git state (branch, commits, uncommitted changes), that's always live and would go stale. No dates or timestamps anywhere in the file (no "last updated"), nothing refreshes them. Leave out personal/freeform content from `things_to_know.md`, `repo.md` is structural orientation for Claude, not the user's notes. In the reply to the user (not in the file itself), flag that `repo.md` was created so they know it exists and is gitignored globally.
 
 ## Rules
 - Read-only only, except writing `repo.md` itself when it didn't already exist. Never edit other files, run builds, or install anything during checkout.
-- Keep the summary tight, a briefing, not a file dump. One concept at a time.
-- If `repo.md` looks stale against what you're seeing (e.g. structure changed, deps don't match), say so and offer to regenerate it, don't silently trust it.
+- Never repeat what you read back to the user. Flags only, then the question.
 - `repo.md` is a quick-orientation file. When updating it, trim as much as you add.
+- If `repo.md` looks stale against what you're seeing (e.g. structure changed, deps don't match), say so and offer to regenerate it, don't silently trust it.
