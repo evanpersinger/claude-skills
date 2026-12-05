@@ -1,12 +1,7 @@
 ---
 name: checkout-repo
-description: Build background on a whole repo/project before starting work. Broader than checkout-branch (which only reviews git state), this reads the docs, tech stack, structure, and how to run/test the project for Claude's own context, and doesn't report it back. All read-only.
+description: Build background on a whole repo/project before starting work. Broader than checkout-branch (which only reviews git state), this reads the docs, tech stack, structure, and how to run/test the project for Claude's own context, and doesn't report it back. All read-only. Use when the user says "checkout repo" or "cr" (short alias, same thing) or is starting work in an unfamiliar repo and needs background on its tech stack, structure, and how to run it.
 ---
-
-## When to Use
-
-- The user says "checkout repo"
-- Starting work in an unfamiliar repo and need background on tech stack, structure, and how to run/test it
 
 # Checkout repo (project onboarding)
 
@@ -72,7 +67,7 @@ Only when `repo.md` didn't already exist and you did the full exploration. Write
 - **How to run / build**: dev/build/start/test commands
 - **Anything unusual**: only things that would surprise someone (architecture quirks, missing test suite, non-standard layout). Skip the section content if nothing qualifies.
 
-Keep it short and scannable. It gets read at the start of every checkout, so it should take seconds to read: roughly 30 to 40 lines, one line per directory or command, no prose paragraphs, no file listings. If it's easy to find in the README or code, leave it out.
+Keep it short and scannable. It gets read at the start of every checkout, so it should take seconds to read: 100 lines max, one line per directory or command, no prose paragraphs, no file listings. If it's easy to find in the README or code, leave it out.
 
 Leave out git state (branch, commits, uncommitted changes), that's always live and would go stale. No dates or timestamps anywhere in the file (no "last updated"), nothing refreshes them. Leave out personal/freeform content from `things_to_know.md`, `repo.md` is structural orientation for Claude, not the user's notes. In the reply to the user (not in the file itself), flag that `repo.md` was created so they know it exists and is gitignored globally.
 
