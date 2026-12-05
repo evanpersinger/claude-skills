@@ -113,8 +113,8 @@ Scaffolding names from writing the code that were never replaced: `data`, `resul
 
 This is the "in context" half, and it matters more than generic descriptiveness:
 
-- **Vocabulary.** Use the domain word this repo already uses. If everything else says `traveler`, new code saying `customer` reads as a different concept. Same for
-`booking`/`reservation`, `org`/`tenant`, `trip`/`itinerary`.
+- **Vocabulary.** Use the domain word this repo already uses. If everything else says `member`, new code saying `customer` reads as a different concept. Same for
+`order`/`purchase`, `org`/`tenant`, `post`/`article`.
 - **Verb convention.** If the surrounding modules all use `fetchX` for network calls, a new `getX` doing a network call breaks the pattern that told you which was which.
 - **Casing.** Match the language and file, not the last repo worked in.
 - **Booleans read as booleans.** `is`, `has`, `should`, `can`. A bare noun holding a bool is a name that will be misread.
