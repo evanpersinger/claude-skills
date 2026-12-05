@@ -1,12 +1,7 @@
 ---
 name: skill-audit
-description: Survey Claude Code skills across settings.json, disk, and actual usage, and clean up the dead ones. Reports which skills are disabled-and-unused, active-and-never-used, have dangling config (skillOverrides or .gitignore entries pointing at a deleted directory), or look mis-structured (nested too deep, name field mismatched). Never deletes anything before naming exactly what dies.
+description: Survey Claude Code skills across settings.json, disk, and actual usage, and clean up the dead ones. Reports which skills are disabled-and-unused, active-and-never-used, have dangling config (skillOverrides or .gitignore entries pointing at a deleted directory), or look mis-structured (nested too deep, name field mismatched). Never deletes anything before naming exactly what dies. Use when the user says "clean up my skills," "skill audit," or asks which skills are dead weight.
 ---
-
-## When to Use
-
-- The user says "clean up my skills," "skill audit," "check for unused skills"
-- Asks which skills they can delete, or whether any skills are dead weight
 
 # Skill audit
 

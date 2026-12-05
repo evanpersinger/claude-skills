@@ -1,12 +1,7 @@
 ---
 name: tokensave-cleanup
-description: Survey tokensave indexes across all repos and clean up the stale and dead ones. Reports index age, drift against git, and branch DBs for branches that no longer exist, then syncs or removes them with approval. Never deletes anything before naming exactly what dies.
+description: Survey tokensave indexes across all repos and clean up the stale and dead ones. Reports index age, drift against git, and branch DBs for branches that no longer exist, then syncs or removes them with approval. Never deletes anything before naming exactly what dies. Use when the user says "clean up tokensave" or asks which tokensave indexes are stale or dead.
 ---
-
-## When to Use
-
-- The user says "clean up tokensave," "tokensave cleanup," or "check my tokensave indexes"
-- Asking which tokensave indexes are stale or dead
 
 # Tokensave cleanup
 

@@ -1,12 +1,7 @@
 ---
 name: checkout-branch
-description: Orient on the current git branch when the user says "check out branch". Read-only: never switches or checks out a different branch, only reports on the one you're already on. Runs git branch, git log, git status, git diff HEAD, and gh pr view to review recent commit history, uncommitted changes, and any open PR before starting work.
+description: Orient on the current git branch. Read-only: never switches or checks out a different branch, only reports on the one you're already on. Runs git branch, git log, git status, git diff HEAD, and gh pr view to review recent commit history, uncommitted changes, and any open PR before starting work. Use when the user says "check out branch," with or without a branch name after it, assume it means the branch you're currently on.
 ---
-
-## When to Use
-
-- The user says "check out branch," with or without a branch name after it, if they just say "checkout branch" without naming one, assume it's the branch you're currently on
-- Orienting on the branch already checked out, before starting work
 
 # Check out branch (orientation)
 
