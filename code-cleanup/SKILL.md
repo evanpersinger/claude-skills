@@ -1,13 +1,7 @@
 ---
 name: code-cleanup
-description: Clean up the current branch/PR (everything it adds on top of main, not just this session's edits). Removes dead code, debug leftovers, and unneeded comments, condenses over-commented stretches, collapses duplicates, and checks naming.
+description: Clean up the current branch/PR (everything it adds on top of main, not just this session's edits). Removes dead code, debug leftovers, and unneeded comments, condenses over-commented stretches, collapses duplicates, and checks naming. Use when the user says "clean up the code," "let's clean up this branch/PR," or "let's remove anything we don't need."
 ---
-
-## When to Use
-
-- "clean up the code," "let's do some code cleanup"
-- "lets clean up our changes", "let's remove anything we don't need"
-- "let's do some pr clean up", "lets clean up this branch"
 
 ## Scope
 
@@ -99,7 +93,7 @@ Deleting a duplicate means editing its call sites in other files, not just the f
 
 ## Naming
 
-`coding-standards` covers what a good name looks like in general. This section is the narrower question: does each name introduced by this work still fit what the thing became, and does it match the code around it.
+The question here is narrow: does each name introduced by this work still fit what the thing became, and does it match the code around it.
 
 ### Names that drifted
 
