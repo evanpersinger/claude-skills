@@ -127,7 +127,7 @@ Grep a sibling module before deciding a name is fine in isolation.
 
 Rename blast radius is the reason this section is mostly a report, not an edit:
 
-- Check call sites first with `tokensave_rename_preview` or `tokensave_impact`. tokensave sees committed code, so also grep the working tree for string references it cannot see: dynamic dispatch, `getattr`, template strings, test IDs, config keys.
+- Check call sites first with `tokensave_rename` (keep `dry_run` on, it edits files otherwise) or `tokensave_impact`. tokensave sees committed code, so also grep the working tree for string references it cannot see: dynamic dispatch, `getattr`, template strings, test IDs, config keys.
 - **Never rename across a serialization boundary on this pass.** API response fields, DB columns, ORM model attributes, event payload keys, anything in a JSON contract or a URL. A rename that looks internal but crosses one of these breaks a caller you cannot see from here. Flag it, don't do it.
 - Only rename symbols introduced by this work. A pre-existing bad name is out of scope even when it is worse than the ones you are fixing.
 - If a rename reaches beyond the files this work already touched, stop and ask. Cleanup should not widen the diff.
