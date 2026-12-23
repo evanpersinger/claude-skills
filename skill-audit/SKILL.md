@@ -38,8 +38,11 @@ For each directory, check its own `name:` frontmatter and its nesting depth:
 for d in ~/.claude/skills/*/; do
   echo "$(basename "$d") -> $(grep -m1 '^name:' "$d/SKILL.md" 2>/dev/null | cut -d' ' -f2-)"
 done
-find ~/.claude/skills -mindepth 3 -name SKILL.md   # anything found here is nested too deep
+find ~/.claude/skills -mindepth 3 -name SKILL.md -not -path "*/synced/*" -not -path "*/.trash/*"   # anything found here is nested too deep
 ```
+
+Skip `synced/` (Anthropic's own skills) and `.trash/` (deleted skills) in every check. They are
+nested on purpose, so never flag or delete anything in them.
 
 `skillOverrides` and Skill-tool invocations both key off the **directory name**, not the
 frontmatter `name:` field, so a mismatch there doesn't break dispatch, it's just confusing
